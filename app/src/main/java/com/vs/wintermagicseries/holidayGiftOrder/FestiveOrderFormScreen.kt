@@ -1,5 +1,6 @@
 package com.vs.wintermagicseries.holidayGiftOrder
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -31,6 +32,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonColors
 import androidx.compose.material3.RadioButtonDefaults
@@ -50,11 +52,21 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpOffset
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.core.graphics.drawable.toBitmap
 import com.vs.wintermagicseries.R
 import com.vs.wintermagicseries.holidayGiftOrder.components.Banner
 import com.vs.wintermagicseries.ui.theme.ButtonPrimaryDisable
@@ -68,6 +80,8 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FestiveOrderForm() {
+    val context = LocalContext.current
+    val designBitmap = context.getDrawable(R.drawable.bottom_design)?.toBitmap()?.asImageBitmap()
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
     var expanded by remember { mutableStateOf(false) }
@@ -113,10 +127,18 @@ fun FestiveOrderForm() {
                  })
          }){ paddingValues ->
 
-        Column(modifier = Modifier.padding(paddingValues).padding(
-           horizontal = 12.dp
-        ).background(
+        Column(modifier = Modifier.fillMaxSize().padding(paddingValues).background(
             color = MaterialTheme.colorScheme.surface
+        ).drawBehind {
+            designBitmap?.let {
+                drawImage(
+                    image = it,
+                      dstOffset = IntOffset(x = 3, y = size.height.toInt() - it.height ) ,
+
+                    )
+            }
+        }.padding(
+           horizontal = 12.dp
         )) {
             Spacer(modifier = Modifier.height(28.dp))
             Banner()
@@ -127,7 +149,8 @@ fun FestiveOrderForm() {
                     brush = LinearBlue,
                     shape = RoundedCornerShape(12.dp)
                 ).background(
-                    color = Color.White
+                    color = Color.White ,
+                    shape = RoundedCornerShape(12.dp)
                 )
             ) {
                 Row(
@@ -158,23 +181,21 @@ fun FestiveOrderForm() {
                     text = selectedText, style = MaterialTheme.typography.bodyMedium,
                     color = TextSecondary
                 )
-
+                Spacer(modifier = Modifier.height(19.dp))
                 BoxWithConstraints {
-                    Spacer(modifier = Modifier.height(19.dp))
-                    val maxwidth = maxWidth
                     DropdownMenu(
                         expanded = expanded,
                         onDismissRequest = { expanded = false },
                         modifier = Modifier
-                            .width(maxwidth).padding(top = 2.dp).clip(
-                                RoundedCornerShape(12.dp)
-                            ).border(
-                                width = 1.dp,
-                                brush = LinearBlue,
-                                shape = RoundedCornerShape(12.dp)
-                            ).background(
+                            .width(maxWidth).background(
                                 color = MaterialTheme.colorScheme.background,
-                            )
+                            ),
+                          offset = DpOffset(y = 2.dp , x = 0.dp),
+                          border = BorderStroke(
+                              width = 1.dp,
+                              brush = LinearBlue
+                          ),
+                        shape = RoundedCornerShape(12.dp)
                     ) {
                         items.forEach { item ->
                             DropdownMenuItem(
@@ -194,7 +215,9 @@ fun FestiveOrderForm() {
                                 contentPadding = ExposedDropdownMenuDefaults.ItemContentPadding
                             )
                         }
+
                     }
+
                 }
             }
 
@@ -206,7 +229,8 @@ fun FestiveOrderForm() {
                     brush = LinearBlue,
                     shape = RoundedCornerShape(12.dp)
                 ).background(
-                    color = MaterialTheme.colorScheme.background
+                    color = MaterialTheme.colorScheme.background,
+                            shape = RoundedCornerShape(12.dp)
                 ).padding(horizontal = 12.dp, vertical = 14.dp).selectableGroup()
             ) {
                 Text(
@@ -268,7 +292,8 @@ fun FestiveOrderForm() {
                     brush = LinearBlue,
                     shape = RoundedCornerShape(12.dp)
                 ).background(
-                    color = MaterialTheme.colorScheme.background
+                    color = MaterialTheme.colorScheme.background,
+                    shape = RoundedCornerShape(12.dp)
                 ).padding(horizontal = 8.dp, vertical = 14.dp)
             ) {
                 var checked by remember { mutableStateOf(false) }
@@ -327,7 +352,7 @@ fun FestiveOrderForm() {
 
 
             }
-            Spacer(modifier = Modifier.height(200.dp))
+            Spacer(modifier = Modifier.height(203.dp))
             Button(
                 onClick = {
                    scope.launch {
@@ -363,11 +388,11 @@ fun FestiveOrderForm() {
     }
 }
 
-@Preview
-@Composable
-private fun FestiveOrderFormPreview() {
-    WinterMagicSeriesTheme {
-        FestiveOrderForm()
-
-    }
-}
+//@Preview
+//@Composable
+//private fun FestiveOrderFormPreview() {
+//    WinterMagicSeriesTheme {
+//        FestiveOrderForm()
+//
+//    }
+//}
