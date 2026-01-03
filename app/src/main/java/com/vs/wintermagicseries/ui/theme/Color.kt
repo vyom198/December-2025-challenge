@@ -17,6 +17,8 @@ val SurfaceBG = Color(0xFFF6F7FF)
 
 val Accent = Color(0xFFF1FF95)
 
+val titleForPiano = Color(0xFF00369A)
+val bgForPiano = Color(0xFFDFE0DF)
 
 val LinearBlue = Brush.horizontalGradient(
     colors = listOf(Color(0xFF346CEE), Color(0xFFA3BFFF))
@@ -25,4 +27,13 @@ val LinearBlue = Brush.horizontalGradient(
 // Or vertical gradient
 val LinearBlueVertical = Brush.verticalGradient(
     colors = listOf(Color(0xFF346CEE), Color(0xFFA3BFFF))
+)
+
+val keyHover = Brush.verticalGradient(
+    colors = listOf(Color(0xFFD0FFFDD9), Color(0xFF88B5F4))
+)
+
+val titleforSnowGlobe = Color(0xFF3730A3)
+val SnowGlobeBg = Brush.verticalGradient(
+    colors = listOf(Color(0xFFE1ECFF), Color(0xFFE0E0FF), Color(0xFFDCBFF9))
 )
