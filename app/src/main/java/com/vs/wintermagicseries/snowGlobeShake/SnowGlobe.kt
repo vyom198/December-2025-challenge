@@ -177,9 +177,9 @@ fun SnowGlobe() {
     }
 }
 
-
-@Preview
-@Composable
-private fun SnowGlobePreview() {
-    SnowGlobe()
-}
+//
+//@Preview
+//@Composable
+//private fun SnowGlobePreview() {
+//    SnowGlobe()
+//}
