@@ -29,6 +29,7 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Snackbar
+import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -224,6 +225,7 @@ fun HolidayCashBackScreen() {
                     },
                     unfocusedBorderColor = AppColors.lightSalmon,
                     focusedTextColor = AppColors.darkBrown,
+                    unfocusedTextColor = AppColors.darkBrown
 
 
                     )
@@ -239,7 +241,8 @@ fun HolidayCashBackScreen() {
                             isActivating = false
                             isActivated = true
                            snackbarHostState.showSnackbar(
-                               message = "Holiday Cashback Activated!"
+                               message = "Holiday Cashback Activated!",
+                               duration = SnackbarDuration.Short
                            )
                         }
 
@@ -296,8 +299,8 @@ fun HolidayCashBackScreen() {
         }
     }
 }
-@Preview
-@Composable
-private fun HolidayCashBackScreenPreview() {
-    HolidayCashBackScreen()
-}
+//@Preview
+//@Composable
+//private fun HolidayCashBackScreenPreview() {
+//    HolidayCashBackScreen()
+//}
