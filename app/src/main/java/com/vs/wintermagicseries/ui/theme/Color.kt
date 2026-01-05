@@ -37,3 +37,18 @@ val titleforSnowGlobe = Color(0xFF3730A3)
 val SnowGlobeBg = Brush.verticalGradient(
     colors = listOf(Color(0xFFE1ECFF), Color(0xFFE0E0FF), Color(0xFFDCBFF9))
 )
+
+
+object AppColors {
+    // Primary colors
+    val burntSienna = Color(0xFFAD3A25)
+    val lightSalmon = Color(0xFFFFBFB4)
+     val  lightOrange = Color(0xFFF69C72)
+    // Text colors
+    val darkBrown = Color(0xFF2C1F04)
+    val white = Color(0xFFFFFFFF)
+    val warmGray = Color(0xFFBAB4AD)
+
+    // Background colors
+    val floralWhite = Color(0xFFFFFAF0)
+}
