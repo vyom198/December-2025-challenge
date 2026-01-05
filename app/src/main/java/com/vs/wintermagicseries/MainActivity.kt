@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
+import com.vs.wintermagicseries.holidayCashbackActivation.HolidayCashBackScreen
 import com.vs.wintermagicseries.santaclapPiano.PianoScreen
 import com.vs.wintermagicseries.santaclapPiano.PianoViewModel
 import com.vs.wintermagicseries.ui.theme.WinterMagicSeriesTheme
@@ -17,7 +18,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             WinterMagicSeriesTheme {
-
+                HolidayCashBackScreen()
             }
         }
     }
