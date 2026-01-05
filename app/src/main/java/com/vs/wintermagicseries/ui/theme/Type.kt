@@ -16,6 +16,14 @@ val Montserrat = FontFamily(
     Font(R.font.montserrat_medium, FontWeight.Medium),
     Font(R.font.montserrat_semibold, FontWeight.SemiBold),
 )
+
+val Typography.titleforholidayCashback
+    get() = TextStyle(
+        fontFamily = Montserrat,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 20.sp,
+        lineHeight = 30.sp
+    )
 val Typography.titleForPiano
     get() = TextStyle(
         fontFamily = Montserrat,
@@ -27,8 +35,8 @@ val Typography.titleForSnowGlobe
     get() = TextStyle(
         fontFamily = Montserrat,
         fontWeight = FontWeight.SemiBold,
-        fontSize = 42.sp,
-        lineHeight = 50.sp,
+        fontSize = 20.sp,
+        lineHeight = 30.sp,
     )
 val Typography = Typography(
     bodyLarge = TextStyle(
