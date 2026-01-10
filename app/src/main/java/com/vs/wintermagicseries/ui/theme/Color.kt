@@ -52,3 +52,24 @@ object AppColors {
     // Background colors
     val floralWhite = Color(0xFFFFFAF0)
 }
+
+
+object WinterColors{
+
+    val Green = Color(0xFF244008)
+    val Text = Color(0xFF0D1040)
+    val StrokeDark = Color(0xFFBFC1E2)
+    val FrostyLight = Color(0xFFFCFCFF)
+
+    val goldenEve = Brush.radialGradient(
+        listOf(
+            Color(0xffD77C20), Color(0xffCA5819), Color(0xff943112)
+        )
+    )
+
+    val SnowyNight = Brush.radialGradient(
+        listOf(
+            Color(0xff7D87F4), Color(0xff5A63ED), Color(0xff2746AE)
+        )
+    )
+}
