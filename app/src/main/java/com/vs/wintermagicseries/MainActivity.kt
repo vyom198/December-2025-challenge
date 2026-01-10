@@ -18,7 +18,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             WinterMagicSeriesTheme {
-                HolidayCashBackScreen()
+               // HolidayCashBackScreen()
             }
         }
     }

@@ -16,6 +16,15 @@ val Montserrat = FontFamily(
     Font(R.font.montserrat_medium, FontWeight.Medium),
     Font(R.font.montserrat_semibold, FontWeight.SemiBold),
 )
+val poppins = FontFamily(
+    Font(R.font.poppins_medium, FontWeight.Medium),
+
+)
+val PtSerif = FontFamily(
+    Font(R.font.ptserif_bold, FontWeight.Bold),
+
+    )
+
 
 val Typography.titleforholidayCashback
     get() = TextStyle(
@@ -23,6 +32,31 @@ val Typography.titleforholidayCashback
         fontWeight = FontWeight.SemiBold,
         fontSize = 20.sp,
         lineHeight = 30.sp
+    )
+
+val Typography.titleForEditor
+    get() = TextStyle(
+        fontFamily = Montserrat,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 24.sp,
+        lineHeight = 30.sp,
+    )
+
+
+val Typography.titleLargeForEditor
+    get() = TextStyle(
+        fontFamily = PtSerif,
+        fontWeight = FontWeight.Bold,
+        fontSize = 34.sp,
+        lineHeight = 42.sp,
+    )
+
+val Typography.bodyMediumForEditor
+    get() = TextStyle(
+        fontFamily = poppins,
+        fontWeight = FontWeight.Medium,
+        fontSize = 16.sp,
+        lineHeight = 20.sp,
     )
 val Typography.titleForPiano
     get() = TextStyle(
@@ -56,7 +90,7 @@ val Typography = Typography(
     bodySmall = TextStyle(
         fontFamily = Montserrat,
         fontWeight = FontWeight.Medium,
-        fontSize = 14.sp,
+        fontSize = 12.sp,
         lineHeight = 18.sp,
     ),
     titleLarge = TextStyle(
@@ -85,4 +119,7 @@ val Typography = Typography(
         letterSpacing = 0.5.sp
     )
     */
+
+
+
 )
